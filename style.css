@@ -2,6 +2,8 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    /* Disable blue tap highlight on mobile for buttons */
+    -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -10,11 +12,13 @@ body {
     background-size: 400% 400%;
     animation: gradientBG 15s ease infinite;
     min-height: 100vh;
+    min-height: 100dvh; /* Better mobile handling of viewport height */
     display: flex;
     align-items: center;
     justify-content: center;
     font-family: 'Montserrat', sans-serif;
     overflow: hidden; /* prevents scrollbars since button will run around */
+    touch-action: manipulation; /* Prevents double-tap zooming */
 }
 
 @keyframes gradientBG {
@@ -123,6 +127,7 @@ body {
     z-index: 1;
     opacity: 0.7;
     filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+    pointer-events: none; /* Let clicks pass through floated objects! */
 }
 
 @keyframes floatUp {
@@ -151,4 +156,52 @@ body {
 
 .fade-in {
     animation: pop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* ========================================= */
+/* MOBILE RESPONSIVENESS AND SMALLER SCREENS */
+/* ========================================= */
+@media (max-width: 600px) {
+    .glass-container {
+        padding: 2.5rem 2rem;
+        border-radius: 25px;
+        width: 95%;
+    }
+
+    #message-text {
+        font-size: 2.2rem;
+        min-height: 130px;
+        margin-bottom: 1.5rem;
+    }
+
+    .btn {
+        padding: 1rem 1.8rem;
+        font-size: 1rem;
+    }
+
+    #proposal-buttons {
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .glass-container {
+        padding: 2rem 1.5rem;
+        border-radius: 20px;
+    }
+    
+    #message-text {
+        font-size: 1.9rem;
+        min-height: 120px;
+    }
+    
+    .btn {
+        padding: 0.8rem 1.2rem;
+        font-size: 0.95rem;
+    }
+    
+    #proposal-buttons {
+        /* Prevents buttons wrapping awkwardly if screen is super small */
+        gap: 0.6rem;
+    }
 }
